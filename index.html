@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>USMID Kano: Unified Single Means of Identification (Demo)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="demo">Demo prototype. All names and records are fictional sample data.</div>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12 4v9c0 8-5 13-12 15C9 28 4 23 4 15V6z" fill="#0d4a36"/><path d="M10 16l4 4 8-9" stroke="#e0bb55" stroke-width="3" fill="none"/></svg>USMID Kano</a>
+<nav><a href="#home" data-v="home">Programme</a><a href="#database" data-v="database">Database</a><a href="#dashboard" data-v="dashboard">Super Admin</a><a href="#registrar" data-v="registrar">Registration Officer</a><a href="#verifier" data-v="verifier">Verifying Officer</a>
+<select id="role" aria-label="Demo role" hidden><option>Super Admin</option><option>Registration Officer</option><option>Verifying Officer</option></select>
+<button class="btn alt" id="th" aria-label="Toggle dark mode">Theme</button></nav>
+</div></header>
+
+<main>
+<div class="view" id="v-home"><div class="wrap">
+<div class="hero"><div>
+<h1>One card. One record. Every officer verified.</h1>
+<p class="lead">The Unified Single Means of Identification gives every approved informal security officer in Kano State a durable plastic ID, linked to a central database that authorised officials can check in seconds.</p>
+<a class="btn" href="#database">Open the database</a> <a class="btn alt white" href="#dashboard">Explore the staff portals</a>
+<ul class="ul" style="margin-top:28px;max-width:48ch"><li>Durable plastic card with photo, name and a unique number</li><li>QR code that is checked against the central database</li><li>Guarantor and next-of-kin details kept on file</li><li>Three staff portals, each with its own level of access</li></ul></div>
+<div class="stage" aria-label="Sample USMID card, front and back">
+<div class="card f"><div class="hd"><span class="chip2"></span><div class="tt">KANO STATE GOVERNMENT<small>Unified Single Means of Identification</small></div><span>★</span></div><div class="row"><div class="ph">AM</div><div><b>Abdullahi Musa Danladi</b>Team Leader<dl><dt>Organisation</dt><dd>Vigilante Group A</dd><dt>LGA</dt><dd>Nasarawa</dd><dt>Issued</dt><dd>14 Mar 2026</dd><dt>Valid to</dt><dd>14 Mar 2029</dd></dl></div></div><div class="no">KN-USMID-0417</div><div class="seal">Kano<br>Seal</div><div class="band"></div></div>
+<div class="card b"><div class="hd"><span>Scan to verify</span><span>Property of Kano State</span></div><div class="row"><div class="qr" id="heroqr"></div><div><p><b>Guarantor</b>Ibrahim Yakubu · 0803 ••• ••12</p><p><b>Next of kin</b>Hauwa Danladi · 0805 ••• ••47</p></div></div><div class="bc"></div><p style="margin-top:6px">This card remains the property of Kano State Government. If found, return it to the nearest police station.</p><div class="sig">Authorised signatory</div><div class="band"></div></div>
+</div></div>
+
+<section class="s"><h2>What is printed on every card</h2><p style="color:var(--muted)">All cards carry the same details, so an officer or a resident can read one at a glance.</p><div class="steps"><div class="step"><h3>Photo and full name</h3><p>A recent passport photograph and the bearer’s full name, so the face matches the card.</p></div><div class="step"><h3>Unique USMID number</h3><p>One number per officer, tied to a single record in the central database.</p></div><div class="step"><h3>Organisation and designation</h3><p>The recognised group the officer serves with and their role within it.</p></div><div class="step"><h3>Area of operation</h3><p>Local Government Area and ward, so deployment is clear.</p></div><div class="step"><h3>QR security code</h3><p>Scanned by authorised officials to confirm identity and status without exposing private details.</p></div><div class="step"><h3>Guarantor and validity</h3><p>Guarantor and next-of-kin contacts, the issue date, expiry date and a hologram seal.</p></div></div></section>
+<div class="verify"><div><h2>Check a card</h2><p>Enter a USMID number to confirm if an officer is registered. Only limited details are shown.</p></div>
+<div><form class="vf" id="vform"><input id="vin" type="text" placeholder="KN-USMID-0417" aria-label="USMID number" autocomplete="off"><button class="btn">Verify</button></form><div id="vres" aria-live="polite"></div></div></div>
+
+<section class="s"><h2>How the programme runs</h2><p style="color:var(--muted)">Six phases take an officer from first registration to a card in their hand.</p>
+<div class="steps">
+<div class="step"><i>1</i><h3>Planning and coordination</h3><p>Participating organisations, agencies and the operating framework are agreed.</p></div>
+<div class="step"><i>2</i><h3>Registration and data capture</h3><p>Officer, organisation and guarantor details are collected and checked.</p></div>
+<div class="step"><i>3</i><h3>Database development</h3><p>Each officer gets a secure electronic record in one central database.</p></div>
+<div class="step"><i>4</i><h3>Verification and quality control</h3><p>Duplicate, incomplete and unauthorised records are removed.</p></div>
+<div class="step"><i>5</i><h3>USMID production</h3><p>A plastic card with security features and a QR barcode is printed.</p></div>
+<div class="step"><i>6</i><h3>Deployment and administration</h3><p>Authorised users go live. Renewal, suspension and withdrawal rules apply.</p></div></div></section>
+
+<section class="s two"><div><h2>What the State gains</h2><ul class="ul"><li>A central, verifiable record of informal security personnel</li><li>Fast verification through the QR barcode</li><li>Less impersonation and unauthorised access</li><li>Better coordination between security stakeholders</li><li>Reliable guarantor and next-of-kin details</li><li>Dependable data for planning and emergency response</li></ul></div>
+<div><h2>Built for sensitive data</h2><ul class="ul"><li>Database access is limited to authorised users</li><li>Every lookup is logged and can be audited</li><li>The QR code confirms status without exposing personal details</li><li>Cards can be renewed, replaced, suspended or withdrawn</li><li>Handled under applicable data-protection requirements</li></ul></div></section>
+<footer>Prepared by Capacity Technology Products and Services, No. 67 Bakin Kura Street, Bauchi, Bauchi State. Demo for proposal presentation only.</footer>
+</div></div>
+
+<div class="view" id="v-database"><div class="wrap">
+<h2 style="margin-top:28px">Personnel database</h2>
+<p style="color:var(--muted)" id="rolenote"></p>
+<div class="tools"><input type="search" id="q" placeholder="Search name, USMID number or organisation" aria-label="Search">
+<select id="fl"><option value="">All LGAs</option></select><select id="fs"><option value="">All statuses</option><option>Verified</option><option>Pending</option><option>Suspended</option><option>Rejected</option></select><button class="btn alt" id="csv">Export CSV</button></div>
+<div class="tw"><table><thead><tr><th data-k="name">Officer</th><th data-k="id">USMID no.</th><th data-k="org">Organisation</th><th data-k="lga">LGA</th><th data-k="role">Role</th><th data-k="status">Status</th><th data-k="card">Card</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="pg"><span id="cnt"></span><span><button class="btn alt" id="pv">Previous</button> <button class="btn alt" id="nx">Next</button></span></div>
+</div></div>
+
+<div class="view" id="v-dashboard"><div class="wrap">
+<div class="who"><span class="av">AB</span><div><b>Hajiya Amina Bello</b><br><small>Super Admin · full access: approve, suspend, issue, export</small></div><a class="btn alt" href="#database">Open database</a></div>
+<h2 style="margin-top:20px">Super Admin console</h2>
+<div class="kp" id="kp"></div>
+<div class="grid2"><div class="pan"><h3>Registrations by LGA</h3><div id="bars"></div></div><div class="pan"><h3>Status breakdown</h3><div class="don" id="don"><span id="dn"></span></div><div class="lg" id="lg"></div></div></div>
+<div class="grid2"><div class="pan"><h3>Implementation pipeline</h3><div id="pipe"></div></div><div class="pan"><h3>Quality-control queue</h3><ul class="ul qc" id="qc" style="margin-top:8px"></ul></div></div>
+<div class="pan" style="margin-bottom:18px"><h3>Pending approvals</h3><ul class="ul qc" id="pa"></ul></div>
+<div class="grid2"><div class="pan"><h3>Cost calculator</h3><p style="color:var(--muted);margin-bottom:10px">Final cost depends on the number of personnel approved by Kano State Government.</p><label>Personnel <input type="number" id="n" value="5000" min="1"></label><table class="cost" id="ct"></table></div>
+<div class="pan"><h3>Access log</h3><ul class="ul log" id="lgb"></ul></div></div>
+</div></div>
+<div class="view" id="v-registrar"><div class="wrap">
+<div class="who"><span class="av">YG</span><div><b>Yusuf Garba</b><br><small>Registration Officer · can register and edit, cannot suspend or approve</small></div><a class="btn alt" href="#database">Open database</a></div>
+<div class="grid2"><div class="pan"><h3>Register new personnel</h3><form id="rf" class="fm"><label>Full name<input type="text" id="rn" required></label><label>Organisation<select id="ro"></select></label><label>Local Government Area<select id="rl"></select></label><label>Ward<input type="text" id="rw"></label><label>Designation<select id="rr"></select></label><label>Phone number<input type="text" id="rp"></label><label>Guarantor name<input type="text" id="rg"></label><label>Guarantor phone<input type="text" id="rq"></label><button class="btn">Submit for approval</button></form><p id="rmsg" style="margin-top:12px" aria-live="polite"></p></div>
+<div class="pan"><h3>Your recent registrations</h3><ul class="ul qc" id="rrec"></ul></div></div></div></div>
+<div class="view" id="v-verifier"><div class="wrap">
+<div class="who"><span class="av">MT</span><div><b>Musa Tijjani</b><br><small>Verifying Officer · read-only, limited details, every check is logged</small></div></div>
+<div class="grid2"><div class="pan"><h3>Verify an officer</h3><p style="color:var(--muted)">Enter the USMID number, or scan the QR code on the card.</p><form class="vf" id="vform2"><input id="vin2" type="text" aria-label="USMID number" autocomplete="off"><button class="btn">Verify</button></form><div id="vres2" aria-live="polite"></div></div>
+<div class="pan"><h3>Your recent checks</h3><ul class="ul log" id="vlog"></ul></div></div></div></div>
+</main>
+
+<dialog id="dlg"><div class="dg"><div><div class="card" id="cf"></div><div class="card b" id="cb"></div></div><div><h3 id="dn2"></h3><dl id="dl"></dl><p style="margin-top:14px" id="acts"></p><button class="btn alt" id="cl">Close</button></div></div></dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
